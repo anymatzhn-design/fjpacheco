@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FJP — Campaña Digital de Temporada</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#060e1f;--navy2:#0a1628;--navy3:#0d1f3c;--blue:#1a4fd8;--sky:#3b9ee8;--sky2:#6dc2f7;--white:#f0f6ff;--gold:#e8b84b;--gray:#7a8fb5;--gray2:#a8b8d8;--accent:#6dc2f7;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden;cursor:none;}
+#cur{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+#cur2{width:38px;height:38px;border:1.5px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.35;}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--accent));z-index:300;box-shadow:0 0 12px var(--accent);}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:16px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(6,14,31,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(59,158,232,.1);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:10px;}
+.logo-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent);}
+.nav-back{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;padding:8px 24px;border:1px solid rgba(59,158,232,.3);border-radius:30px;text-decoration:none;color:var(--sky2);text-transform:uppercase;transition:all .3s;}
+.nav-back:hover{background:rgba(27,79,216,.2);border-color:var(--sky2);}
+.nav-num{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;color:var(--gray);}
+
+/* HERO */
+.port-hero{min-height:90vh;display:flex;align-items:flex-end;justify-content:flex-start;padding:100px 80px 80px;position:relative;overflow:hidden;}
+.port-hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0d1f3c 0%,#1a4fd8 50%,#3b9ee8 100%);}
+.port-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,14,31,1) 0%,rgba(6,14,31,.4) 60%,transparent 100%);}
+.port-hero-num{position:absolute;top:80px;right:80px;font-family:'Bebas Neue',sans-serif;font-size:200px;line-height:1;color:rgba(255,255,255,.04);z-index:1;letter-spacing:10px;}
+.port-hero-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:160px;z-index:1;opacity:.15;}
+.port-hero-content{position:relative;z-index:2;max-width:900px;}
+.port-num-label{font-size:10px;letter-spacing:6px;color:var(--accent);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.port-num-label::before{content:'';width:20px;height:1px;background:var(--accent);}
+.port-hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,130px);line-height:.85;letter-spacing:4px;margin-bottom:16px;}
+.port-hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:clamp(16px,2.5vw,26px);letter-spacing:4px;text-transform:uppercase;color:var(--sky2);font-weight:300;margin-bottom:24px;}
+.port-hero-cat{display:inline-flex;gap:8px;flex-wrap:wrap;}
+.phcat{font-size:10px;letter-spacing:2px;padding:5px 14px;background:rgba(59,158,232,.12);border:1px solid rgba(59,158,232,.25);border-radius:20px;color:var(--sky2);text-transform:uppercase;}
+
+/* META BAR */
+.meta-bar{background:rgba(10,22,40,.9);border-top:1px solid rgba(59,158,232,.1);border-bottom:1px solid rgba(59,158,232,.1);padding:28px 80px;}
+.meta-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+.meta-item label{font-size:9px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:6px;}
+.meta-item span{font-size:14px;color:var(--white);font-weight:500;}
+
+/* BODY */
+.case-body{max-width:1200px;margin:0 auto;padding:80px 40px;}
+.case-section{margin-bottom:80px;}
+.case-label{font-size:10px;letter-spacing:5px;color:var(--accent);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.case-label::before{content:'';width:20px;height:1px;background:var(--accent);}
+.case-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,80px);line-height:.9;letter-spacing:2px;margin-bottom:24px;}
+.case-h2 em{font-style:normal;-webkit-text-stroke:1px rgba(59,158,232,.35);-webkit-text-fill-color:transparent;}
+.case-p{font-size:16px;line-height:1.9;color:var(--gray2);max-width:780px;}
+
+/* CHALLENGE */
+.challenge-box{padding:48px;background:linear-gradient(135deg,rgba(27,79,216,.08),rgba(59,158,232,.04));border:1px solid rgba(59,158,232,.15);border-left:4px solid var(--accent);border-radius:0 16px 16px 0;}
+
+/* PROCESS */
+.process-steps{display:flex;flex-direction:column;gap:0;margin-top:48px;}
+.ps{display:grid;grid-template-columns:60px 1fr;gap:40px;padding:40px 0;border-bottom:1px solid rgba(59,158,232,.08);position:relative;}
+.ps:last-child{border-bottom:none;}
+.ps-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:rgba(59,158,232,.2);line-height:1;padding-top:4px;transition:color .3s;}
+.ps:hover .ps-num{color:var(--accent);}
+.ps-content{}
+.ps-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;color:var(--white);}
+.ps-desc{font-size:14px;line-height:1.8;color:var(--gray2);}
+
+/* RESULTS */
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:48px;border-radius:16px;overflow:hidden;}
+.rbox{padding:48px 32px;text-align:center;background:rgba(10,22,40,.8);border:1px solid transparent;transition:all .3s;}
+.rbox:hover{background:rgba(27,79,216,.2);border-color:rgba(59,158,232,.3);}
+.rbox-num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--accent);line-height:1;text-shadow:0 0 40px color-mix(in srgb,var(--accent),transparent 50%);}
+.rbox-label{font-size:10px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-top:8px;}
+
+/* DELIVERABLES */
+.deliverables-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:40px;}
+.dlv{padding:16px 20px;background:rgba(10,22,40,.6);border:1px solid rgba(59,158,232,.1);border-radius:10px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--gray2);transition:all .3s;}
+.dlv:hover{border-color:rgba(59,158,232,.3);color:var(--white);transform:translateX(4px);}
+.dlv::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0;}
+
+/* TAGS */
+.tags-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;}
+.tag{font-size:10px;letter-spacing:2px;padding:6px 16px;background:rgba(59,158,232,.08);border:1px solid rgba(59,158,232,.2);border-radius:20px;color:var(--sky2);text-transform:uppercase;}
+
+/* NAV PROJECTS */
+.proj-nav{background:var(--navy2);border-top:1px solid rgba(59,158,232,.1);padding:60px 80px;}
+.proj-nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.pnav-link{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:all .3s;padding:20px;border-radius:12px;border:1px solid transparent;}
+.pnav-link:hover{border-color:rgba(59,158,232,.2);background:rgba(27,79,216,.08);}
+.pnav-dir{font-size:9px;letter-spacing:4px;color:var(--gray);text-transform:uppercase;}
+.pnav-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.pnav-right{text-align:right;}
+.pnav-mid{text-align:center;}
+.pnav-home{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:5px;color:var(--accent);text-decoration:none;display:block;transition:opacity .3s;}
+.pnav-home:hover{opacity:.7;}
+
+footer{background:var(--navy);border-top:1px solid rgba(59,158,232,.08);padding:32px 80px;display:flex;justify-content:space-between;align-items:center;}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:5px;background:linear-gradient(90deg,var(--white),var(--sky2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.foot-copy{font-size:10px;letter-spacing:2px;color:var(--gray);}
+
+@media(max-width:1024px){.port-hero{padding:100px 40px 60px;}.meta-bar{padding:24px 40px;}.case-body{padding:60px 24px;}.proj-nav{padding:40px 24px;}.results-grid{grid-template-columns:repeat(2,1fr);}.deliverables-grid{grid-template-columns:1fr;}footer{padding:24px 40px;}}
+@media(max-width:768px){nav{padding:14px 20px;}.port-hero{padding:100px 20px 50px;}.meta-inner{grid-template-columns:1fr;gap:20px;}.ps{grid-template-columns:40px 1fr;gap:20px;}.proj-nav-inner{flex-direction:column;align-items:flex-start;}.pnav-right{text-align:left;}}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur2"></div><div id="prog"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-dot"></div>FJP</a>
+  <span class="nav-num">CASO 03 / 06</span>
+  <a href="index.html#portfolio" class="nav-back">← Portfolio</a>
+</nav>
+
+<!-- HERO -->
+<div class="port-hero">
+  <div class="port-hero-bg"></div>
+  <div class="port-hero-num">03</div>
+  <div class="port-hero-icon">📱</div>
+  <div class="port-hero-content">
+    <div class="port-num-label">Caso de Estudio 03 / 06</div>
+    <h1 class="port-hero-title">Campaña Digital de Temporada</h1>
+    <p class="port-hero-sub">Social Media · Content Strategy · Community Growth</p>
+    <div class="port-hero-cat"><span class="phcat">Social Media</span><span class="phcat">Contenidos</span><span class="phcat">Crecimiento Digital</span></div>
+  </div>
+</div>
+
+<!-- META BAR -->
+<div class="meta-bar">
+  <div class="meta-inner">
+    <div class="meta-item"><label>Año</label><span>2024</span></div>
+    <div class="meta-item"><label>Cliente</label><span>Club de Fútbol Profesional (NDA)</span></div>
+    <div class="meta-item"><label>Alcance</label><span>Estrategia de contenidos · Producción · Community management · Analytics</span></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="case-body">
+
+  <!-- CHALLENGE -->
+  <div class="case-section">
+    <div class="case-label">El Desafío</div>
+    <h2 class="case-h2">EL <em>PROBLEMA</em><br>A RESOLVER</h2>
+    <div class="challenge-box">
+      <p class="case-p">Un club con 200.000 seguidores en redes sociales tenía un engagement de 0.8%, muy por debajo de la media del sector (3-5%). El contenido era genérico, sin voz de marca, y la comunidad no se sentía conectada con el club fuera del partido. El objetivo: triplicar el engagement y sumar 150K seguidores en una temporada.</p>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="case-section">
+    <div class="case-label">Proceso</div>
+    <h2 class="case-h2">CÓMO LO<br><em>RESOLVIMOS</em></h2>
+    <div class="process-steps">
+      <div class="ps"><div class="ps-num">01</div><div class="ps-content"><div class="ps-title">Auditoría Digital</div><div class="ps-desc">Análisis de 12 meses de contenido: rendimiento por formato, horarios, temáticas y comparación con 8 clubes de referencia. Identificamos 3 problemas clave: contenido solo reactivo (post-partido), ausencia de storytelling y formatos no nativos de cada plataforma.</div></div></div>
+      <div class="ps"><div class="ps-num">02</div><div class="ps-content"><div class="ps-title">Estrategia de Contenidos</div><div class="ps-desc">Desarrollo de 'Voz de Club': personalidad de marca digital con tono, vocabulario y punto de vista propios. Calendario editorial con 5 pilares: Dentro del Club, Historia, Datos y Análisis, Fan-Generated Content y Entretenimiento.</div></div></div>
+      <div class="ps"><div class="ps-num">03</div><div class="ps-content"><div class="ps-title">Producción de Contenido</div><div class="ps-desc">Creación de 12 series de contenido recurrente: 'Micrófono Abierto' (entrevistas al vestuario), 'Números que Hablan' (infografías de datos), 'Destino' (videos de viajes a partidos), 'Archivo' (historias del club), y más. Producción de 40+ piezas mensuales.</div></div></div>
+      <div class="ps"><div class="ps-num">04</div><div class="ps-content"><div class="ps-title">Matchday Experience</div><div class="ps-desc">Sistema de cobertura en vivo para cada partido: pre, durante y post. Templates de actualización en tiempo real, historias de alineaciones, celebración de goles con motion graphics y análisis post-partido a las 2 horas.</div></div></div>
+      <div class="ps"><div class="ps-num">05</div><div class="ps-content"><div class="ps-title">Optimización y Analytics</div><div class="ps-desc">Dashboard de KPIs semanal: reach orgánico, engagement rate, saves, shares y growth rate por plataforma. A/B testing de formatos, horarios y estilos de copy. Optimización mensual del calendario editorial.</div></div></div>
+
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="case-section">
+    <div class="case-label">Resultados</div>
+    <h2 class="case-h2">IMPACTO<br><em>MEDIDO</em></h2>
+    <div class="results-grid">
+      <div class="rbox"><div class="rbox-num">+180K</div><div class="rbox-label">Nuevos seguidores en 3 meses</div></div>
+      <div class="rbox"><div class="rbox-num">+40%</div><div class="rbox-label">Engagement rate</div></div>
+      <div class="rbox"><div class="rbox-num">4.2%</div><div class="rbox-label">Engagement promedio (vs 0.8% previo)</div></div>
+      <div class="rbox"><div class="rbox-num">3M+</div><div class="rbox-label">Alcance orgánico mensual</div></div>
+
+    </div>
+  </div>
+
+  <!-- DELIVERABLES -->
+  <div class="case-section">
+    <div class="case-label">Entregables</div>
+    <h2 class="case-h2">QUÉ SE<br><em>ENTREGÓ</em></h2>
+    <div class="deliverables-grid">
+      <div class="dlv">Estrategia de contenidos 12 meses</div>
+      <div class="dlv">Manual de voz de marca digital</div>
+      <div class="dlv">12 series de contenido recurrente</div>
+      <div class="dlv">Sistema de matchday coverage</div>
+      <div class="dlv">400+ piezas producidas</div>
+      <div class="dlv">Dashboard de analytics</div>
+      <div class="dlv">Guía de community management</div>
+      <div class="dlv">Playbook para el equipo interno</div>
+
+    </div>
+    <div class="tags-row">
+<span class="tag">Social Media</span><span class="tag">Content Strategy</span><span class="tag">Reels</span><span class="tag">TikTok</span><span class="tag">Analytics</span><span class="tag">Community</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- PROJECT NAVIGATION -->
+<div class="proj-nav">
+  <div class="proj-nav-inner">
+<a href="portfolio-02.html" class="pnav-link"><div class="pnav-dir">← Caso anterior</div><div class="pnav-title">Colección Copa Continental</div></a>
+    <div class="pnav-mid"><a href="index.html" class="pnav-home">FJP</a><div class="pnav-dir" style="color:var(--gray);font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-top:6px;">Volver al inicio</div></div>
+<a href="portfolio-04.html" class="pnav-link pnav-right"><div class="pnav-dir">Caso siguiente →</div><div class="pnav-title">Kit Away Edición Especial</div></a>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">FJP</div>
+  <div class="foot-copy">© 2025 Fernando J. Pacheco · Marketing Deportivo</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ac(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cur2.style.left=rx+'px';cur2.style.top=ry+'px';requestAnimationFrame(ac);})();
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{prog.style.width=(window.scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';});
+// Hover on process steps
+document.querySelectorAll('.ps').forEach(s=>{s.addEventListener('mouseenter',()=>s.querySelector('.ps-num').style.color='var(--accent)');s.addEventListener('mouseleave',()=>s.querySelector('.ps-num').style.color='rgba(59,158,232,.2)');}); 
+</script>
+</body>
+</html>

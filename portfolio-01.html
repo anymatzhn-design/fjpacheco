@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FJP — Rebranding Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#060e1f;--navy2:#0a1628;--navy3:#0d1f3c;--blue:#1a4fd8;--sky:#3b9ee8;--sky2:#6dc2f7;--white:#f0f6ff;--gold:#e8b84b;--gray:#7a8fb5;--gray2:#a8b8d8;--accent:#3b9ee8;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden;cursor:none;}
+#cur{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+#cur2{width:38px;height:38px;border:1.5px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.35;}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--accent));z-index:300;box-shadow:0 0 12px var(--accent);}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:16px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(6,14,31,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(59,158,232,.1);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:10px;}
+.logo-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent);}
+.nav-back{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;padding:8px 24px;border:1px solid rgba(59,158,232,.3);border-radius:30px;text-decoration:none;color:var(--sky2);text-transform:uppercase;transition:all .3s;}
+.nav-back:hover{background:rgba(27,79,216,.2);border-color:var(--sky2);}
+.nav-num{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;color:var(--gray);}
+
+/* HERO */
+.port-hero{min-height:90vh;display:flex;align-items:flex-end;justify-content:flex-start;padding:100px 80px 80px;position:relative;overflow:hidden;}
+.port-hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a1628 0%,#1a4fd8 55%,#3b9ee8 100%);}
+.port-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,14,31,1) 0%,rgba(6,14,31,.4) 60%,transparent 100%);}
+.port-hero-num{position:absolute;top:80px;right:80px;font-family:'Bebas Neue',sans-serif;font-size:200px;line-height:1;color:rgba(255,255,255,.04);z-index:1;letter-spacing:10px;}
+.port-hero-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:160px;z-index:1;opacity:.15;}
+.port-hero-content{position:relative;z-index:2;max-width:900px;}
+.port-num-label{font-size:10px;letter-spacing:6px;color:var(--accent);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.port-num-label::before{content:'';width:20px;height:1px;background:var(--accent);}
+.port-hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,130px);line-height:.85;letter-spacing:4px;margin-bottom:16px;}
+.port-hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:clamp(16px,2.5vw,26px);letter-spacing:4px;text-transform:uppercase;color:var(--sky2);font-weight:300;margin-bottom:24px;}
+.port-hero-cat{display:inline-flex;gap:8px;flex-wrap:wrap;}
+.phcat{font-size:10px;letter-spacing:2px;padding:5px 14px;background:rgba(59,158,232,.12);border:1px solid rgba(59,158,232,.25);border-radius:20px;color:var(--sky2);text-transform:uppercase;}
+
+/* META BAR */
+.meta-bar{background:rgba(10,22,40,.9);border-top:1px solid rgba(59,158,232,.1);border-bottom:1px solid rgba(59,158,232,.1);padding:28px 80px;}
+.meta-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+.meta-item label{font-size:9px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:6px;}
+.meta-item span{font-size:14px;color:var(--white);font-weight:500;}
+
+/* BODY */
+.case-body{max-width:1200px;margin:0 auto;padding:80px 40px;}
+.case-section{margin-bottom:80px;}
+.case-label{font-size:10px;letter-spacing:5px;color:var(--accent);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.case-label::before{content:'';width:20px;height:1px;background:var(--accent);}
+.case-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,80px);line-height:.9;letter-spacing:2px;margin-bottom:24px;}
+.case-h2 em{font-style:normal;-webkit-text-stroke:1px rgba(59,158,232,.35);-webkit-text-fill-color:transparent;}
+.case-p{font-size:16px;line-height:1.9;color:var(--gray2);max-width:780px;}
+
+/* CHALLENGE */
+.challenge-box{padding:48px;background:linear-gradient(135deg,rgba(27,79,216,.08),rgba(59,158,232,.04));border:1px solid rgba(59,158,232,.15);border-left:4px solid var(--accent);border-radius:0 16px 16px 0;}
+
+/* PROCESS */
+.process-steps{display:flex;flex-direction:column;gap:0;margin-top:48px;}
+.ps{display:grid;grid-template-columns:60px 1fr;gap:40px;padding:40px 0;border-bottom:1px solid rgba(59,158,232,.08);position:relative;}
+.ps:last-child{border-bottom:none;}
+.ps-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:rgba(59,158,232,.2);line-height:1;padding-top:4px;transition:color .3s;}
+.ps:hover .ps-num{color:var(--accent);}
+.ps-content{}
+.ps-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;color:var(--white);}
+.ps-desc{font-size:14px;line-height:1.8;color:var(--gray2);}
+
+/* RESULTS */
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:48px;border-radius:16px;overflow:hidden;}
+.rbox{padding:48px 32px;text-align:center;background:rgba(10,22,40,.8);border:1px solid transparent;transition:all .3s;}
+.rbox:hover{background:rgba(27,79,216,.2);border-color:rgba(59,158,232,.3);}
+.rbox-num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--accent);line-height:1;text-shadow:0 0 40px color-mix(in srgb,var(--accent),transparent 50%);}
+.rbox-label{font-size:10px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-top:8px;}
+
+/* DELIVERABLES */
+.deliverables-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:40px;}
+.dlv{padding:16px 20px;background:rgba(10,22,40,.6);border:1px solid rgba(59,158,232,.1);border-radius:10px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--gray2);transition:all .3s;}
+.dlv:hover{border-color:rgba(59,158,232,.3);color:var(--white);transform:translateX(4px);}
+.dlv::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0;}
+
+/* TAGS */
+.tags-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;}
+.tag{font-size:10px;letter-spacing:2px;padding:6px 16px;background:rgba(59,158,232,.08);border:1px solid rgba(59,158,232,.2);border-radius:20px;color:var(--sky2);text-transform:uppercase;}
+
+/* NAV PROJECTS */
+.proj-nav{background:var(--navy2);border-top:1px solid rgba(59,158,232,.1);padding:60px 80px;}
+.proj-nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.pnav-link{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:all .3s;padding:20px;border-radius:12px;border:1px solid transparent;}
+.pnav-link:hover{border-color:rgba(59,158,232,.2);background:rgba(27,79,216,.08);}
+.pnav-dir{font-size:9px;letter-spacing:4px;color:var(--gray);text-transform:uppercase;}
+.pnav-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.pnav-right{text-align:right;}
+.pnav-mid{text-align:center;}
+.pnav-home{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:5px;color:var(--accent);text-decoration:none;display:block;transition:opacity .3s;}
+.pnav-home:hover{opacity:.7;}
+
+footer{background:var(--navy);border-top:1px solid rgba(59,158,232,.08);padding:32px 80px;display:flex;justify-content:space-between;align-items:center;}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:5px;background:linear-gradient(90deg,var(--white),var(--sky2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.foot-copy{font-size:10px;letter-spacing:2px;color:var(--gray);}
+
+@media(max-width:1024px){.port-hero{padding:100px 40px 60px;}.meta-bar{padding:24px 40px;}.case-body{padding:60px 24px;}.proj-nav{padding:40px 24px;}.results-grid{grid-template-columns:repeat(2,1fr);}.deliverables-grid{grid-template-columns:1fr;}footer{padding:24px 40px;}}
+@media(max-width:768px){nav{padding:14px 20px;}.port-hero{padding:100px 20px 50px;}.meta-inner{grid-template-columns:1fr;gap:20px;}.ps{grid-template-columns:40px 1fr;gap:20px;}.proj-nav-inner{flex-direction:column;align-items:flex-start;}.pnav-right{text-align:left;}}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur2"></div><div id="prog"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-dot"></div>FJP</a>
+  <span class="nav-num">CASO 01 / 06</span>
+  <a href="index.html#portfolio" class="nav-back">← Portfolio</a>
+</nav>
+
+<!-- HERO -->
+<div class="port-hero">
+  <div class="port-hero-bg"></div>
+  <div class="port-hero-num">01</div>
+  <div class="port-hero-icon">🏆</div>
+  <div class="port-hero-content">
+    <div class="port-num-label">Caso de Estudio 01 / 06</div>
+    <h1 class="port-hero-title">Rebranding Completo</h1>
+    <p class="port-hero-sub">Club de Fútbol — Primera División</p>
+    <div class="port-hero-cat"><span class="phcat">Branding</span><span class="phcat">Identidad</span><span class="phcat">Indumentaria</span><span class="phcat">Campaña 360°</span></div>
+  </div>
+</div>
+
+<!-- META BAR -->
+<div class="meta-bar">
+  <div class="meta-inner">
+    <div class="meta-item"><label>Año</label><span>2023</span></div>
+    <div class="meta-item"><label>Cliente</label><span>Club Deportivo (NDA)</span></div>
+    <div class="meta-item"><label>Alcance</label><span>Rebranding completo · Sistema visual · Kits · Campaña de lanzamiento</span></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="case-body">
+
+  <!-- CHALLENGE -->
+  <div class="case-section">
+    <div class="case-label">El Desafío</div>
+    <h2 class="case-h2">EL <em>PROBLEMA</em><br>A RESOLVER</h2>
+    <div class="challenge-box">
+      <p class="case-p">Un club histórico con 80 años de trayectoria necesitaba modernizar su imagen sin perder su identidad institucional. El escudo anterior era percibido como anticuado por las generaciones jóvenes, mientras que la fanbase tradicional resistía cualquier cambio. El desafío era ejecutar una evolución estratégica que respetara el legado y abriera la marca al futuro.</p>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="case-section">
+    <div class="case-label">Proceso</div>
+    <h2 class="case-h2">CÓMO LO<br><em>RESOLVIMOS</em></h2>
+    <div class="process-steps">
+      <div class="ps"><div class="ps-num">01</div><div class="ps-content"><div class="ps-title">Auditoría de Marca</div><div class="ps-desc">Análisis de 40 años de identidad visual, entrevistas con socios, encuestas a 2.000 hinchas y benchmarking de 15 clubes internacionales. Identificamos los elementos emocionales innegociables del escudo original.</div></div></div>
+      <div class="ps"><div class="ps-num">02</div><div class="ps-content"><div class="ps-title">Estrategia de Evolución</div><div class="ps-desc">Definimos un concepto de 'evolución sin ruptura': mantener los símbolos fundacionales (colores, escudo base, tipografía histórica) y modernizar la ejecución. Se desarrollaron 3 alternativas estratégicas con distinto nivel de cambio.</div></div></div>
+      <div class="ps"><div class="ps-num">03</div><div class="ps-content"><div class="ps-title">Sistema Visual</div><div class="ps-desc">Nuevo escudo con geometría refinada, tipografía institucional propia (FJP Sport), sistema de color expandido (navy, sky, gold de acento), motion branding para broadcasting y guía de implementación de 120 páginas.</div></div></div>
+      <div class="ps"><div class="ps-num">04</div><div class="ps-content"><div class="ps-title">Indumentaria</div><div class="ps-desc">Primera colección bajo la nueva identidad: camiseta titular con patrón geométrico exclusivo derivado del escudo, alternativa en blanco con degradado celeste, y tercera camiseta en navy total con detalles dorados.</div></div></div>
+      <div class="ps"><div class="ps-num">05</div><div class="ps-content"><div class="ps-title">Campaña de Lanzamiento</div><div class="ps-desc">Campaña 'El Mismo Club, El Futuro' con activación simultánea en estadio, vía pública, redes sociales y medios especializados. Video de lanzamiento de 90 segundos con narrativa histórica y reveal progresivo del nuevo escudo.</div></div></div>
+
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="case-section">
+    <div class="case-label">Resultados</div>
+    <h2 class="case-h2">IMPACTO<br><em>MEDIDO</em></h2>
+    <div class="results-grid">
+      <div class="rbox"><div class="rbox-num">2M+</div><div class="rbox-label">Impresiones orgánicas en 48hs</div></div>
+      <div class="rbox"><div class="rbox-num">100%</div><div class="rbox-label">Sell-out del primer kit</div></div>
+      <div class="rbox"><div class="rbox-num">+35%</div><div class="rbox-label">Ventas de merchandising Q1</div></div>
+      <div class="rbox"><div class="rbox-num">98%</div><div class="rbox-label">Aprobación en encuesta post-lanzamiento</div></div>
+
+    </div>
+  </div>
+
+  <!-- DELIVERABLES -->
+  <div class="case-section">
+    <div class="case-label">Entregables</div>
+    <h2 class="case-h2">QUÉ SE<br><em>ENTREGÓ</em></h2>
+    <div class="deliverables-grid">
+      <div class="dlv">Nuevo escudo (vectores master)</div>
+      <div class="dlv">Manual de marca 120pp</div>
+      <div class="dlv">Kit titular + alternativo + tercero</div>
+      <div class="dlv">Guía de indumentaria</div>
+      <div class="dlv">Pack redes sociales (80 plantillas)</div>
+      <div class="dlv">Motion branding (4 piezas)</div>
+      <div class="dlv">Señalética estadio</div>
+      <div class="dlv">Campaña 360° completa</div>
+
+    </div>
+    <div class="tags-row">
+<span class="tag">Rebranding</span><span class="tag">Escudo</span><span class="tag">Kits</span><span class="tag">Campaña</span><span class="tag">Brand System</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- PROJECT NAVIGATION -->
+<div class="proj-nav">
+  <div class="proj-nav-inner">
+<div></div>
+    <div class="pnav-mid"><a href="index.html" class="pnav-home">FJP</a><div class="pnav-dir" style="color:var(--gray);font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-top:6px;">Volver al inicio</div></div>
+<a href="portfolio-02.html" class="pnav-link pnav-right"><div class="pnav-dir">Caso siguiente →</div><div class="pnav-title">Colección Copa Continental</div></a>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">FJP</div>
+  <div class="foot-copy">© 2025 Fernando J. Pacheco · Marketing Deportivo</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ac(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cur2.style.left=rx+'px';cur2.style.top=ry+'px';requestAnimationFrame(ac);})();
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{prog.style.width=(window.scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';});
+// Hover on process steps
+document.querySelectorAll('.ps').forEach(s=>{s.addEventListener('mouseenter',()=>s.querySelector('.ps-num').style.color='var(--accent)');s.addEventListener('mouseleave',()=>s.querySelector('.ps-num').style.color='rgba(59,158,232,.2)');}); 
+</script>
+</body>
+</html>
